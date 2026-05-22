@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaNet Web | Matemática Discreta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="splashScreen" class="splash-screen" aria-label="Pantalla de bienvenida">
+    <p class="splash-top">Matemática Discreta</p>
+
+    <div class="splash-center">
+      <h1 class="brand-title">
+        <span class="brand-pla">Pla</span><span class="brand-net">Net</span>
+      </h1>
+      <p class="splash-subtitle">
+        Sistema web de análisis de rutas aéreas.
+      </p>
+      <button id="enterButton" class="btn-primary btn-enter" type="button">Ingresar</button>
+    </div>
+
+    <div class="splash-credits">
+      <p>Acuña Chavez, Yeremy Pedro</p>
+      <p>Flores Montañez, Jack Anderson</p>
+      <p>Orihuela Martinez, Melissa Lesly</p>
+      <p>Rivera Chavez, Salvador Andre</p>
+      <p>Rodriguez Japay, Samuel Augusto</p>
+    </div>
+  </section>
+
+  <main id="appShell" class="is-hidden" aria-hidden="true">
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1 class="brand"><span class="pla">Pla</span><span class="net">Net</span></h1>
+            <p>
+              Sistema web de análisis de rutas aéreas para Matemática Discreta, enfocado en relaciones binarias,
+              dígrafos dirigidos, matriz de adyacencia y conectividad por medio de A, A<sup>2</sup> y A<sup>3</sup>.
+            </p>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-chip-row">
+              <span class="meta-chip">UPC · Ciclo 3</span>
+              <span class="meta-chip">TACA · AVIANCA</span>
+            </div>
+            <div class="meta-chip-row" id="heroStats"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Consulta de rutas</h2>
+              <p class="panel-subtitle">
+                Ingrese ciudad de origen y destino para evaluar si existe conexión directa, con una escala o con dos escalas.
+              </p>
+            </div>
+          </div>
+          <div class="panel-body stack">
+            <form id="queryForm" class="stack" autocomplete="off">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="queryOrigin">Ciudad de origen</label>
+                  <input id="queryOrigin" list="cityList" placeholder="Ejemplo: Lima">
+                </div>
+                <div class="field">
+                  <label for="queryDestination">Ciudad de destino</label>
+                  <input id="queryDestination" list="cityList" placeholder="Ejemplo: Bogota">
+                </div>
+              </div>
+              <div class="action-row">
+                <button type="submit" class="btn-primary">Buscar rutas</button>
+                <button type="button" id="swapCities" class="btn-secondary">Intercambiar ciudades</button>
+                <button type="button" id="clearQuery" class="btn-ghost">Limpiar consulta</button>
+              </div>
+            </form>
+
+            <div id="querySummary" class="status-banner" aria-live="polite">
+              Seleccione dos ciudades distintas para iniciar el análisis.
+            </div>
+
+            <div id="resultCards" class="result-grid"></div>
+
+            <div class="helper-card">
+              <h3>Resaltado del dígrafo</h3>
+              <p>
+                Los botones reproducen el comportamiento visual del formulario original: puede resaltar el vuelo directo,
+                avanzar por las alternativas con una escala y recorrer las rutas con dos escalas.
+              </p>
+            </div>
+
+            <div class="graph-actions">
+              <button type="button" id="showDirect" class="btn-direct" disabled>Directo</button>
+              <button type="button" id="showOneStop" class="btn-one" disabled>1 Escala</button>
+              <button type="button" id="showTwoStops" class="btn-two" disabled>2 Escalas</button>
+              <button type="button" id="showOptimal" class="btn-optimal" disabled>Ruta óptima</button>
+              <button type="button" id="resetGraph" class="btn-ghost">Restablecer dígrafo</button>
+            </div>
+
+            <div class="helper-card optimal-panel">
+              <div class="optimal-panel-header">
+                <div>
+                  <h3>Rutas óptimas geográficas</h3>
+                  <p id="optimalSummaryText" class="optimal-summary-text">
+                    Aquí aparecerán hasta 5 rutas sugeridas, ordenadas de la más conveniente a la menos conveniente.
+                  </p>
+                </div>
+              </div>
+              <div class="optimal-viewport" id="optimalViewport">
+                <div class="optimal-track" id="optimalTrack"></div>
+              </div>
+              <div class="optimal-controls">
+                <button type="button" id="optimalPrev" class="btn-ghost optimal-nav" aria-label="Ruta óptima anterior">◀</button>
+                <button type="button" id="optimalNext" class="btn-ghost optimal-nav" aria-label="Ruta óptima siguiente">▶</button>
+              </div>
+            </div>
+
+            <div class="helper-card">
+              <h3>Agregar nueva ruta</h3>
+              <p>
+                La nueva relación se incorpora en tiempo real al grafo y a la matriz. Igual que en el proyecto de escritorio,
+                solo se agregan rutas entre ciudades ya existentes.
+              </p>
+            </div>
+
+            <form id="routeForm" class="stack" autocomplete="off">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="routeOrigin">Origen de la nueva ruta</label>
+                  <input id="routeOrigin" list="cityList" placeholder="Ejemplo: Quito">
+                </div>
+                <div class="field">
+                  <label for="routeDestination">Destino de la nueva ruta</label>
+                  <input id="routeDestination" list="cityList" placeholder="Ejemplo: Madrid">
+                </div>
+              </div>
+              <div class="action-row">
+                <button type="submit" class="btn-accent">Agregar ruta</button>
+              </div>
+            </form>
+
+            <div id="routeFeedback" class="status-banner" aria-live="polite">
+              No se han agregado rutas nuevas en esta sesión.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel graph-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Dígrafo de la red</h2>
+              <p class="panel-subtitle">
+                Representación neutral de las conexiones existentes entre ciudades. Cuando se selecciona una ruta,
+                el dígrafo resalta solo ese recorrido con flechas direccionales.
+              </p>
+            </div>
+          </div>
+          <div class="graph-wrap">
+            <div class="legend-row">
+              <span class="legend-item" style="color: #9aaaba;"><span class="legend-line"></span>Conexiones base</span>
+              <span class="legend-item" style="color: var(--direct);"><span class="legend-line"></span>Consulta directa</span>
+              <span class="legend-item" style="color: var(--one-stop);"><span class="legend-line"></span>Consulta con 1 escala</span>
+              <span class="legend-item" style="color: var(--two-stops);"><span class="legend-line"></span>Consulta con 2 escalas</span>
+              <span class="legend-item" style="color: var(--teal);"><span class="legend-line"></span>Ruta óptima</span>
+              <span class="legend-item" style="color: var(--custom-route);"><span class="legend-line"></span>Ruta agregada</span>
+            </div>
+
+            <div class="graph-caption" id="graphCaption">
+              Se muestra la red completa. Use la consulta para resaltar rutas específicas.
+            </div>
+
+            <div class="map-shell">
+              <svg id="networkSvg" viewBox="0 0 620 660" role="img" aria-labelledby="mapTitle mapDesc">
+                <title id="mapTitle">Dígrafo de rutas aéreas PlaNet</title>
+                <desc id="mapDesc">Mapa de digrafo representativo con las ciudades y conexiones dirigidas de TACA y Avianca.</desc>
+              </svg>
+            </div>
+
+            <div class="city-legend">
+              <details>
+                <summary>Ver leyenda de ciudades y numeración del grafo</summary>
+                <div class="city-legend-grid" id="cityLegend"></div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel matrix-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Matrices de conectividad</h2>
+              <p class="panel-subtitle">
+                La tabla respeta la carga del grafo: cada uno (1) representa una relación existente y cada cero (0) la ausencia de vuelo.
+              </p>
+            </div>
+          </div>
+
+          <div class="matrix-toolbar">
+            <div class="segmented" id="matrixSelector" aria-label="Selector de matriz">
+              <button type="button" class="btn-secondary active" data-matrix="A">A</button>
+              <button type="button" class="btn-secondary" data-matrix="A2">A<sup>2</sup></button>
+              <button type="button" class="btn-secondary" data-matrix="A3">A<sup>3</sup></button>
+            </div>
+            <div style="flex: 1 1 260px; max-width: 360px;">
+              <label class="sr-only" for="matrixSearch">Buscar ciudad en la matriz</label>
+              <input id="matrixSearch" class="matrix-search" type="search" placeholder="Buscar ciudad para ubicarla en la matriz">
+            </div>
+          </div>
+
+          <div class="query-strip" id="matrixSummary"></div>
+
+          <div class="matrix-note">
+            <strong>Lógica Booleana:</strong> "A" identifica vuelos directos, A<sup>2</sup> identifica caminos de dos tramos
+            (una escala) y A<sup>3</sup> identifica caminos de tres tramos (dos escalas), usando multiplicación booleana con OR y AND.
+          </div>
+
+          <div class="matrix-container">
+            <div class="matrix-scroll">
+              <table id="matrixTable"></table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </main>
+
+  <datalist id="cityList"></datalist>
+
+  <script src="data.js" defer></script>
+  <script src="graph.js" defer></script>
+  <script src="routes.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
