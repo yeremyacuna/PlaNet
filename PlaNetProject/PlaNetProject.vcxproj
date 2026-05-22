@@ -151,7 +151,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\.gitignore" />
-    <None Include="..\index.html" />
+    <None Include="..\PlaNet_Web\app.js" />
+    <None Include="..\PlaNet_Web\data.js" />
+    <None Include="..\PlaNet_Web\graph.js" />
+    <None Include="..\PlaNet_Web\index.html" />
+    <None Include="..\PlaNet_Web\routes.js" />
+    <None Include="..\PlaNet_Web\styles.css" />
+    <None Include="..\PlaNet_Web\ui.js" />
     <None Include="..\README.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

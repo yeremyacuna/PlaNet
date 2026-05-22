@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="PlaNet_Web">
+      <UniqueIdentifier>{b18f4ef9-08d8-47b0-971d-4b3b33ba9f00}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="PlaNetForm.cpp">
@@ -67,6 +70,26 @@
     <None Include="..\README.md">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\index.html" />
+    <None Include="..\PlaNet_Web\app.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\data.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\graph.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\index.html">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\routes.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\styles.css">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\ui.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
   </ItemGroup>
 </Project>
