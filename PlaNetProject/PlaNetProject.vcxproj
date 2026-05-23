@@ -150,6 +150,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\.github\workflows\deploy,yml" />
     <None Include="..\.gitignore" />
     <None Include="..\PlaNet_Web\app.js" />
     <None Include="..\PlaNet_Web\data.js" />

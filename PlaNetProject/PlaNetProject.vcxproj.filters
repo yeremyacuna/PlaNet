@@ -14,7 +14,7 @@
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
     <Filter Include="PlaNet_Web">
-      <UniqueIdentifier>{b18f4ef9-08d8-47b0-971d-4b3b33ba9f00}</UniqueIdentifier>
+      <UniqueIdentifier>{04cb4f1a-0db0-4e45-b864-d5f67eb48193}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -70,26 +70,29 @@
     <None Include="..\README.md">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\PlaNet_Web\app.js">
-      <Filter>PlaNet_Web</Filter>
-    </None>
-    <None Include="..\PlaNet_Web\data.js">
-      <Filter>PlaNet_Web</Filter>
-    </None>
-    <None Include="..\PlaNet_Web\graph.js">
-      <Filter>PlaNet_Web</Filter>
-    </None>
-    <None Include="..\PlaNet_Web\index.html">
-      <Filter>PlaNet_Web</Filter>
-    </None>
-    <None Include="..\PlaNet_Web\routes.js">
-      <Filter>PlaNet_Web</Filter>
-    </None>
     <None Include="..\PlaNet_Web\styles.css">
       <Filter>PlaNet_Web</Filter>
     </None>
     <None Include="..\PlaNet_Web\ui.js">
       <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\routes.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\index.html">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\app.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\graph.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\PlaNet_Web\data.js">
+      <Filter>PlaNet_Web</Filter>
+    </None>
+    <None Include="..\.github\workflows\deploy,yml">
+      <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
 </Project>
