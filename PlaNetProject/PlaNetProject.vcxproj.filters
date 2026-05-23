@@ -97,8 +97,5 @@
     <None Include="release.yml">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\.github\workflows\release.yml">
-      <Filter>Resource Files</Filter>
-    </None>
   </ItemGroup>
 </Project>
