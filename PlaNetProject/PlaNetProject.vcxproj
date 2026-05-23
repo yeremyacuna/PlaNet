@@ -44,7 +44,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <CLRSupport>true</CLRSupport>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -150,7 +150,8 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\.github\workflows\deploy,yml" />
+    <None Include="..\.github\workflows\build-cpp.yml" />
+    <None Include="..\.github\workflows\deploy.yml" />
     <None Include="..\.gitignore" />
     <None Include="..\PlaNet_Web\app.js" />
     <None Include="..\PlaNet_Web\data.js" />
