@@ -12,20 +12,22 @@ permissions:
 
 jobs:
   deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
-
+      
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
-
+      
       - name: Subir archivos web
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./PlaNet_Web
-
+      
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
