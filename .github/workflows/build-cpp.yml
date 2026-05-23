@@ -9,30 +9,29 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-
+    
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
-
+      
       - name: Configurar MSBuild
         uses: microsoft/setup-msbuild@v2
-
-      - name: Restaurar paquetes
-        run: nuget restore PlaNetProject.slnx
-
-      - name: Compilar solución
+      
+      - name: Compilar con .slnx
+        shell: pwsh
         run: |
           msbuild PlaNetProject.slnx /p:Configuration=Release /p:Platform=x64
-
-      - name: Mostrar ejecutables encontrados
+      
+      - name: Buscar ejecutable
+        shell: pwsh
         run: |
-          Get-ChildItem -Path . -Recurse -Filter *.exe
-
-      - name: Subir ejecutables
+          Get-ChildItem -Path . -Recurse -Filter *.exe | Select-Object FullName
+      
+      - name: Subir ejecutable
         uses: actions/upload-artifact@v4
         with:
-          name: PlaNet-Build
+          name: PlaNet-Windows-x64
           path: |
-            **/x64/Release/**
-            **/Release/**
-            **/*.exe
+            **/Release/*.exe
+            **/x64/Release/*.exe
+          if-no-files-found: error
