@@ -1,4 +1,4 @@
-name: Build and Release PlaNet
+name: Release PlaNet
 
 on:
   push:
@@ -11,31 +11,41 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
-
+    
     steps:
-
       - name: Descargar repositorio
         uses: actions/checkout@v4
-
+      
       - name: Configurar MSBuild
         uses: microsoft/setup-msbuild@v2
-
-      - name: Restaurar paquetes
-        run: nuget restore PlaNetProject.slnx
-
-      - name: Compilar solución
+      
+      - name: Compilar con .slnx
+        shell: pwsh
         run: |
           msbuild PlaNetProject.slnx /p:Configuration=Release /p:Platform=x64
-
-      - name: Mostrar archivos generados
+      
+      - name: Buscar todos los archivos compilados
+        shell: pwsh
         run: |
-          Get-ChildItem -Path . -Recurse
-
+          Get-ChildItem -Path . -Recurse | Select-Object FullName
+      
+      - name: Crear carpeta release y copiar .exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release
+          Get-ChildItem -Path . -Recurse -Filter *.exe | Copy-Item -Destination release/ -Force
+      
+      - name: Verificar archivos en release
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path release
+      
       - name: Crear ZIP
+        shell: pwsh
         run: |
-          Compress-Archive -Path .\**\*.exe -DestinationPath PlaNet.zip
-
-      - name: Crear Release
+          Compress-Archive -Path release\* -DestinationPath PlaNet-${{ github.ref_name }}.zip
+      
+      - name: Crear Release en GitHub
         uses: softprops/action-gh-release@v2
         with:
-          files: PlaNet.zip
+          files: PlaNet-${{ github.ref_name }}.zip
