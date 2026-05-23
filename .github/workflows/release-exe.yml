@@ -27,9 +27,13 @@ jobs:
         run: |
           msbuild PlaNetProject.slnx /p:Configuration=Release /p:Platform=x64
 
+      - name: Mostrar archivos generados
+        run: |
+          Get-ChildItem -Path . -Recurse
+
       - name: Crear ZIP
         run: |
-          Compress-Archive -Path .\PlaNetProject\x64\Release\* -DestinationPath PlaNet.zip
+          Compress-Archive -Path .\**\*.exe -DestinationPath PlaNet.zip
 
       - name: Crear Release
         uses: softprops/action-gh-release@v2
