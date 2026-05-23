@@ -11,6 +11,7 @@ jobs:
     runs-on: windows-latest
 
     steps:
+
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
@@ -24,8 +25,15 @@ jobs:
         run: |
           msbuild PlaNetProject.slnx /p:Configuration=Release /p:Platform=x64
 
+      - name: Mostrar ejecutables encontrados
+        run: |
+          dir /s *.exe
+
       - name: Subir ejecutables
         uses: actions/upload-artifact@v4
         with:
           name: PlaNet-Build
-          path: '**/bin/Release/**'
+          path: |
+            **/x64/Release/**
+            **/Release/**
+            **/*.exe
