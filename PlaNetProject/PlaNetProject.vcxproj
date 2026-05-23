@@ -151,7 +151,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\.github\workflows\build-cpp.yml" />
-    <None Include="..\.github\workflows\deploy.yml" />
+    <None Include="..\.github\workflows\release.yml" />
     <None Include="..\.gitignore" />
     <None Include="..\PlaNet_Web\app.js" />
     <None Include="..\PlaNet_Web\data.js" />
@@ -161,6 +161,7 @@
     <None Include="..\PlaNet_Web\styles.css" />
     <None Include="..\PlaNet_Web\ui.js" />
     <None Include="..\README.md" />
+    <None Include="release.yml" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

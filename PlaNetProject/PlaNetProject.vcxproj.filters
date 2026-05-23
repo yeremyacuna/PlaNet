@@ -91,10 +91,13 @@
     <None Include="..\PlaNet_Web\data.js">
       <Filter>PlaNet_Web</Filter>
     </None>
-    <None Include="..\.github\workflows\deploy.yml">
+    <None Include="..\.github\workflows\build-cpp.yml">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\.github\workflows\build-cpp.yml">
+    <None Include="release.yml">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\.github\workflows\release.yml">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
